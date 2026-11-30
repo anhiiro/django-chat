@@ -43,7 +43,7 @@ python manage.py createsuperuser   # optional
 python manage.py runserver
 ```
 
-Optional environment variables (see [.env.example](.env.example)):
+Config lives in a git-ignored `.env` file: copy [.env.example](.env.example) to `.env` and tweak it. Real environment variables take priority. Available settings:
 
 | Variable            | Default                               |
 | ------------------- | ------------------------------------- |
