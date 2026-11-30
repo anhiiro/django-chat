@@ -57,7 +57,7 @@ class ChatRoom(models.Model):
         if not self.is_group_chat:
             for user in self.users.all():
                 if user != auth_user:
-                    return user.profile_image.url  
+                    return user.avatar_url  
             
             
     @property

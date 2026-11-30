@@ -7,11 +7,11 @@
     <link rel="stylesheet" href="{% static 'css/friend_list.css' %}?version=1">
     <style>
         .box-info__avatar {
-            background-image: url("{{ chat_user_selected.profile_image.url }}");
+            background-image: url("{{ chat_user_selected.avatar_url }}");
         }
 
         .header__navbar-profile-avatar {
-            background-image: url("{{ request.user.profile_image.url }}");
+            background-image: url("{{ request.user.avatar_url }}");
         }
     </style>
 {% endblock cssblock %}
@@ -33,36 +33,23 @@
                 {% for friend in friend_list %}
                 <div class="grid__col-3">
                     <div class="friend__card">
-                        <div class="friend__card-image" style="background-image: url('{{ friend.profile_image.url }}');"></div>
+                        <div class="friend__card-image" style="background-image: url('{{ friend.avatar_url }}');"></div>
                         <div class="friend__card-info">
                             <h3 class="friend__card-username">{{ friend.username }}</h3>
-                            <span class="friend__card-email">emailoday@email.com</span>
+                            <span class="friend__card-email">{{ friend.email|default:"No email yet" }}</span>
                         </div>
                         <div class="friend__card-action">
-                            <span class="friend__card-last-login">22/12/2022</span>
+                            <span class="friend__card-last-login">{% if friend.last_login %}{{ friend.last_login|date:"d/m/Y" }}{% else %}Never{% endif %}</span>
                             <a href="{% url 'user:user_profile' friend.id %}" class="friend__card-action__button">
                                 <i class="fa-solid fa-message"></i>
                             </a>
                         </div>
                     </div>
                 </div>
+                {% empty %}
+                <p class="friend__empty">No friends yet. Use the search box on the chat page to find someone to talk to.</p>
                 {% endfor %}
                     
-                <div class="grid__col-3">
-                    <div class="friend__card">
-                        <div class="friend__card-image" style="background-image: url(/media/profile_images/2/profile_image.png);"></div>
-                        <div class="friend__card-info">
-                            <h3 class="friend__card-username">Username</h3>
-                            <span class="friend__card-email">emailoday@email.com</span>
-                        </div>
-                        <div class="friend__card-action">
-                            <span class="friend__card-last-login">22/12/2022</span>
-                            <a href="" class="friend__card-action__button">
-                                <i class="fa-solid fa-message"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </div>

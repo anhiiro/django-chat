@@ -7,11 +7,11 @@
     <link rel="stylesheet" href="{% static 'css/main.css' %}?version=1">
     <style>
         .box-info__avatar {
-            background-image: url("{{ chat_user_selected.profile_image.url }}");
+            background-image: url("{{ chat_user_selected.avatar_url }}");
         }
 
         .header__navbar-profile-avatar {
-            background-image: url("{{ request.user.profile_image.url }}");
+            background-image: url("{{ request.user.avatar_url }}");
         }
     </style>
 {% endblock cssblock %}
@@ -49,12 +49,6 @@
                                 <div class="chatmenu-navbar__search-result">
                                     <h4 class="chatmenu-navbar__search-title">Users</h4>
                                     <ul class="chatmenu-navbar__search-list">
-                                        <!-- <li class="chatmenu-navbar__search-item">
-                                            <a class="chatmenu-navbar__search-link href="">
-                                                <img class="chatmenu-navbar__search-image" src="/media/profile_images/2/profile_image.png" alt="">
-                                                <span class="chatmenu-navbar__search-item-info">Username</span>
-                                            </a>
-                                        </li> -->
                                     </ul>
                                 </div>
                             </div>
@@ -80,35 +74,6 @@
                             {% endfor %} -->
                         </ul>
                     </nav>
-                    <nav class="group-chat">
-                        <h3 class="group-chat__title">Groups</h3>
-                        <ul class="chatmenu-list group-chat__list" id="group-chat__list">
-                            <li>
-                                <a href="#" class="group-chat__item">
-                                    <div class="group-chat__image">
-                                        <span class="group-chat__image-char">G</span>
-                                    </div>
-                                    <span class="group-chat__name">group name</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#" class="group-chat__item">
-                                    <div class="group-chat__image">
-                                        <span class="group-chat__image-char">G</span>
-                                    </div>
-                                    <span class="group-chat__name">group name</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#" class="group-chat__item">
-                                    <div class="group-chat__image">
-                                        <span class="group-chat__image-char">G</span>
-                                    </div>
-                                    <span class="group-chat__name">group name</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </nav>
                 </div>
             </div>
 
@@ -132,18 +97,6 @@
                                             </p>                                         
                                         {% endif %}
                                 </div>
-                            </div>
-
-                            <div class="box-menu">
-                                <a href="#" class="box-menu__link">
-                                    <i class="box-menu__icon fa-solid fa-phone"></i>
-                                </a>
-                                <a href="#" class="box-menu__link">
-                                    <i class="box-menu__icon fa-solid fa-video"></i>
-                                </a>
-                                <a href="#" class="box-menu__link">
-                                    <i class="box-menu__icon fa-solid fa-circle-info"></i>
-                                </a>
                             </div>
                         </div>
                         <div id="box-message" class="chat-room">
@@ -200,55 +153,38 @@
                             </div>
                         </div>
                     {% else %}
-                        <h2>Not RoomChat selected</h2>
+                        <div class="box-chat__empty"><i class="fa-regular fa-comments"></i><h2>Pick a conversation</h2><p>Choose a friend on the left to start chatting.</p></div>
                     {% endif %}
                 </div>
             </div>
 
             <div class="grid__col-3 grid__max-height .grid__min-width">
+                {% if is_selected_room == True %}
                 <div class="user_detail">
                     <div class="user_detail__header">
-                        <div style="background-image: url('{{ chat_user_selected.profile_image.url }}');" class="user_detail__bg"></div>
+                        <div style="background-image: url('{{ chat_user_selected.avatar_url }}');" class="user_detail__bg"></div>
                         <div class="user_detail__container">
                             <span class="user_detail__username">{{ chat_user_selected.username }}</span>
-                            <span class="user_detail__text">Student</span>
-                            <div class="user_detail__with-icon">
-                                <i class="user_detail__with-icon__icon fa-solid fa-location-dot"></i>
-                                <span class="user_detail__location">HN, VietNam</span>
-                            </div>
                             <div class="user_detail__container-button">
-                                <button class="user_detail__button">
-                                    <i class="fa-solid fa-message"></i>
-                                </button>
-                                <button class="user_detail__button">
-                                    <i class="fa-solid fa-message"></i>
-                                </button>
-                                <button class="user_detail__button">
-                                    <i class="fa-solid fa-video"></i>
-                                </button>
+                                <a class="user_detail__button" href="{% url 'user:user_profile' chat_user_selected.id %}" title="View profile">
+                                    <i class="fa-solid fa-user"></i>
+                                </a>
                             </div>
                         </div>
                     </div>
                     <div class="user_detail__body">
                         <h3 class="user_detail__body-header">Information</h3>
                         <div class="user_detail__information">
-                            <h4 class="user_detail__information-title">Phone</h4>
-                            <span class="user_detail__information-content">0987 654 321</span>
+                            <h4 class="user_detail__information-title">Email</h4>
+                            <span class="user_detail__information-content">{{ chat_user_selected.email|default:"Not provided" }}</span>
                         </div>
                         <div class="user_detail__information">
-                            <h4 class="user_detail__information-title">Email</h4>
-                            <span class="user_detail__information-content">daylaemaill@email.com</span>
-                        </div>
-                    </div>
-                    <div class="user_detail__footer">
-                        <h3 class="user_detail__footer-title">Media</h3>
-                        <div class="user_detail__media-container">
-                            <img src="/media/profile_images/2/profile_image.png" alt="" class="user_detail__media">
-                            <img src="/media/profile_images/2/profile_image.png" alt="" class="user_detail__media">
-                            <img src="/media/profile_images/2/profile_image.png" alt="" class="user_detail__media">
+                            <h4 class="user_detail__information-title">Joined</h4>
+                            <span class="user_detail__information-content">{{ chat_user_selected.create_date|date:"d/m/Y" }}</span>
                         </div>
                     </div>
                 </div>
+                {% endif %}
             </div>
         </div>
     </div>

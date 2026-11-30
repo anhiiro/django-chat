@@ -65,7 +65,7 @@ class SearchUserView(UserBaseView):
                     item = {
                         'user_id': user.id,
                         'username': user.username,
-                        'profile_image': user.profile_image.url
+                        'profile_image': user.avatar_url
                     }
                     data.append(item)
                 result = data

@@ -633,8 +633,10 @@
 }
 
 .user_detail__bg {
-    background-image: url(/media/profile_images/2/profile_image.png);
-    background-size: cover;
+    /* image itself is set inline per user; keep it as a centred avatar on a soft banner */
+    background-color: var(--primary-color);
+    background-size: auto 62%;
+    background-position: center 12px;
     background-repeat: no-repeat;
     height: 70%;
     border-radius: 8px;
@@ -772,4 +774,31 @@
 
 .user_detail__media:hover {
     opacity: 0.8;
+}
+/* Empty state when no conversation is selected */
+.box-chat__empty {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #1d3557;
+    text-align: center;
+}
+
+.box-chat__empty i {
+    font-size: 48px;
+    opacity: 0.35;
+}
+
+.box-chat__empty p {
+    opacity: 0.65;
+}
+
+.user_detail__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
 }
