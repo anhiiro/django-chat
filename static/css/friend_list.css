@@ -93,3 +93,27 @@
     color: #1d3557;
     opacity: 0.75;
 }
+
+/* Cards: flat with a hairline border instead of a hard black shadow */
+.friend__card {
+    box-shadow: none;
+    border: 1px solid rgba(29, 53, 87, 0.12);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.friend__card:hover {
+    border-color: var(--active-color);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 1000px) {
+    .friend__list .grid__col-3 {
+        width: 50%;
+    }
+}
+
+@media (max-width: 600px) {
+    .friend__list .grid__col-3 {
+        width: 100%;
+    }
+}

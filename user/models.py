@@ -44,6 +44,8 @@ class CustomUser(AbstractUser):
         name = str(self.profile_image or '')
         if not name or name.startswith(settings.STATIC_URL):
             return name or get_default_profile_image_path()
+        if not self.profile_image.storage.exists(name):
+            return get_default_profile_image_path()
         return self.profile_image.url
 
     def get_profile_image_filename(self):
