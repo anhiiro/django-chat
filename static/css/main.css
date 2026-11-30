@@ -802,3 +802,101 @@
     justify-content: center;
     text-decoration: none;
 }
+
+/* ---------- Polish pass ---------- */
+
+/* Message bubbles: readable contrast, calmer colours */
+.message-received__body {
+    background-color: #fff;
+    border: 1px solid rgba(29, 53, 87, 0.1);
+}
+
+.message-received__body .message-content {
+    color: var(--text-b-color);
+}
+
+.message-sent__body {
+    background-color: var(--active-color);
+}
+
+.message-content {
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.9rem;
+    overflow-wrap: anywhere;
+}
+
+.message-info__timestamp {
+    opacity: 0.6;
+}
+
+/* Keyboard focus that is actually visible */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--active-color);
+    outline-offset: 2px;
+}
+
+/* Right-hand details card: tidy the cramped username block */
+.user_detail__container {
+    height: auto;
+    min-height: 44%;
+    padding: 12px 8px;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(29, 53, 87, 0.12);
+}
+
+.user_detail__username {
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--text-b-color);
+}
+
+/* Narrower screens: drop the details panel, then stack the list above the chat */
+@media (max-width: 1000px) {
+    .grid {
+        padding: 0 8px;
+    }
+
+    .grid__col-3:has(> .user_detail) {
+        display: none;
+    }
+
+    .grid__row > .grid__col-3:has(.chatmenu-list) {
+        width: 32%;
+    }
+
+    .grid__row > .grid__col-6 {
+        width: 68%;
+    }
+}
+
+@media (max-width: 700px) {
+    .grid__row > .grid__col-3:has(.chatmenu-list),
+    .grid__row > .grid__col-6 {
+        width: 100%;
+    }
+
+    .grid__row > .grid__col-3:has(.chatmenu-list) {
+        height: 28vh;
+        margin-bottom: 8px;
+    }
+
+    .grid__row > .grid__col-3:has(.chatmenu-list) .left-nav,
+    .grid__row > .grid__col-3:has(.chatmenu-list) .chatmenu {
+        height: 100%;
+        margin: 0;
+        overflow-y: auto;
+    }
+
+    .grid__row > .grid__col-6 {
+        height: 60vh;
+    }
+
+    /* Both of these are dead links anyway; free up room for the real ones */
+    #navbar-notification,
+    #navbar-setting {
+        display: none;
+    }
+}
