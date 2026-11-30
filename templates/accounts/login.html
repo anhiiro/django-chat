@@ -60,12 +60,6 @@ Login Chat
                     <input type="hidden" name="next" value="{{ next }}">
                 </form>
             </div>
-            <div class="auth-form__social">
-                <a href="" class="btn btn--with-icon">
-                    <img class="btn--icon-img" src="{% static 'img/ico-google.svg' %}" alt="LogoGoogle">
-                    <span class="btn--icon-text">Sign in with Google</span>
-                </a>
-            </div>
             <div class="auth-form__signup-redirect">
                 <p class="auth-form__signup-text">Don't have an account yet?</p>
                 <a href="{% url 'authenticate:signup' %}" class="auth-form__signup-link">Sign Up</a>

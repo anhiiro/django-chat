@@ -87,3 +87,9 @@
 .friend__card-action__button:hover {
     opacity: 0.8;
 }
+
+.friend__empty {
+    margin: 24px 4px;
+    color: #1d3557;
+    opacity: 0.75;
+}

@@ -56,7 +56,7 @@ class LazyRoomChatMessageEncoder(Serializer):
         dump_object.update({'user_id': str(obj.user.id)})
         dump_object.update({'username': str(obj.user.username)})
         dump_object.update({'message': str(obj.message_body)})
-        dump_object.update({'profile_image': str(obj.user.profile_image.url)})
+        dump_object.update({'profile_image': str(obj.user.avatar_url)})
         dump_object.update({'natural_timestamp': calculate_timestamp(obj.timestamp)})
         dump_object.update({'room_id': str(obj.room.id)})
         return dump_object
@@ -66,7 +66,7 @@ class LazyUserEncoder(Serializer):
         dump_object = {}
         dump_object.update({'id': str(obj.id)})
         dump_object.update({'username': str(obj.username)})
-        dump_object.update({'profile_image': str(obj.profile_image.url)})
+        dump_object.update({'profile_image': str(obj.avatar_url)})
         dump_object.update({'status': str(obj.is_online)})
         return dump_object
     

@@ -38,6 +38,14 @@ class CustomUser(AbstractUser):
     def __str__(self):
         return self.username
     
+    @property
+    def avatar_url(self):
+        """Usable avatar URL; falls back to the bundled default picture."""
+        name = str(self.profile_image or '')
+        if not name or name.startswith(settings.STATIC_URL):
+            return name or get_default_profile_image_path()
+        return self.profile_image.url
+
     def get_profile_image_filename(self):
         return str(self.profile_image)[str(self.profile_image).index(f'profile_images/{self.pk}/'):]
     

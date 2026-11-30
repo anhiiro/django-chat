@@ -103,7 +103,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
                 'message': message,
                 'username': self.scope['user'].username,
                 'user_id': self.scope['user'].id,
-                'profile_image': self.scope['user'].profile_image.url,
+                'profile_image': self.scope['user'].avatar_url,
                 'room_id': room_id,
             }
         )
@@ -156,7 +156,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
                 {
                     "type": "type.join",
                     "room_id": room_id,
-                    "profile_image": self.scope["user"].profile_image.url,
+                    "profile_image": self.scope["user"].avatar_url,
                     "username": self.scope["user"].username,
                     "user_id": self.scope["user"].id,
                 }
@@ -175,7 +175,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
             {
                 "type": "type.leave",
                 "room_id": room_id,
-                "profile_image": self.scope["user"].profile_image.url,
+                "profile_image": self.scope["user"].avatar_url,
                 "username": self.scope["user"].username,
                 "user_id": self.scope["user"].id,
             }

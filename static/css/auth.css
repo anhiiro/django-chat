@@ -188,3 +188,13 @@
 .auth-form__signup-link:hover {
     opacity: .8;
 }
+
+/* Primary button: darker blue so the white label is actually readable */
+.auth-form__submit-btn.btn--primary {
+    background-color: #457b9d;
+    transition: background-color 0.15s ease;
+}
+
+.auth-form__submit-btn.btn--primary:hover {
+    background-color: #2f6285;
+}
