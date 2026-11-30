@@ -27,14 +27,14 @@ I haven't touched the app logic. It works the way it worked back then, bugs incl
 
 ## Stack
 
-Django 4.x, Django Channels + Daphne, Redis (channel layer), SQLite, plain HTML/CSS/JS.
+Python 3.12, Django 6, Django Channels + Daphne, Redis (channel layer), SQLite, plain HTML/CSS/JS.
 
 ## Running it (if you really want to)
 
-You need Python 3 and a Redis server on `localhost:6379`.
+You need Python 3.12+ and a Redis server on `localhost:6379`.
 
 ```bash
-python -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
