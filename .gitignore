@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+*.log
+.env
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Personal notes (not for the repo)
+internal/
