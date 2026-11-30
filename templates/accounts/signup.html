@@ -1,13 +1,62 @@
 {% extends 'base.html' %}
+{% load static %}
+{% load widget_tweaks %}
 
-{% block title %}Sign Page{% endblock title %}
+{% block title %}Sign Up{% endblock title %}
 
-{% block content %} 
-    <h2>Sign Page</h2>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Register</button>
-        <br><br>
-    </form>
+{% block cssblock %}
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}?version=2">
+    <style>
+        .container {
+            background-image: url("{% static 'img/bg.png' %}");
+        }
+    </style>
+{% endblock cssblock %}
+
+{% block content %}
+<div class="container">
+    <div class="container-left"></div>
+    <div class="container-right">
+        <div class="auth-form">
+            <div class="auth-form__logo">
+                <img class="auth-form__logo-img" src="{% static 'img/simplechat-logo.png' %}" alt="Logo chat">
+            </div>
+
+            <div class="auth-form__header">
+                <h2 class="auth-form__heading">Create an account</h2>
+                <p class="auth-form__description">It takes a minute. Promise.</p>
+            </div>
+
+            <div class="auth-form__form">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                        <div class="auth-form__group">
+                            {% if field.name == 'gender' %}
+                                {{ field|add_class:"auth-form__input auth-form__select" }}
+                            {% else %}
+                                {{ field|add_class:"auth-form__input"|attr:"placeholder: " }}
+                                <label for="{{ field.auto_id }}" class="auth-form__label">{{ field.label }}</label>
+                            {% endif %}
+                            {% for error in field.errors %}
+                                <p class="auth-form__field-error">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                    {% for error in form.non_field_errors %}
+                        <p class="auth-form__field-error">{{ error }}</p>
+                    {% endfor %}
+
+                    <button class="btn btn--primary auth-form__submit-btn" type="submit">Sign up</button>
+                </form>
+            </div>
+
+            <div class="auth-form__signup-redirect">
+                <p class="auth-form__signup-text">Already have an account?</p>
+                <a href="{% url 'authenticate:login' %}" class="auth-form__signup-link">Log in</a>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock content %}

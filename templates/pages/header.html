@@ -37,7 +37,7 @@
             </div>
             <div class="header__navbar-right">
                 {% if user.is_authenticated %}
-                    <img class="header__navbar-item-link header__navbar-profile-avatar" alt="">
+                    <img class="header__navbar-item-link header__navbar-profile-avatar" style="background-image: url('{{ request.user.avatar_url }}');" alt="">
                     <div id="header-profile-menu" class="header__navbar-profile">
                         <span class="header__navbar-item-link header__navbar-profile-username">{{request.user.username}}</span>
                         <p class="header__navbar-profile-status">Active</p>

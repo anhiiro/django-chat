@@ -356,3 +356,31 @@ html {
     padding: 4px;
     border-radius: 50%;
 }
+@media (max-width: 700px) {
+    .header__navbar {
+        padding: 0 8px;
+    }
+
+    .header__navbar-logo-img {
+        height: 24px;
+    }
+
+    .header__navbar-menu {
+        padding: 0 0 0 8px;
+        margin: 0;
+    }
+
+    .header__navbar-item {
+        flex: 0 0 auto;
+        width: auto;
+        padding: 0 10px;
+    }
+
+    .header__navbar-item-logo {
+        margin-right: 6px;
+    }
+
+    .header__navbar-profile {
+        display: none;
+    }
+}
